@@ -29,7 +29,7 @@
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/shiva12140/SkillSync-AI.git
+git clone https://github.com/shivaaa-git/SkillSync-AI.git
 cd SkillSync-AI
 ```
 
@@ -60,4 +60,4 @@ MIT License — see [LICENSE](LICENSE).
 
 ---
 
-*Built by **Shiva** ([shiva12140](https://github.com/shiva12140)).*
+*Built by **Shiva** ([shivaaa-git](https://github.com/shivaaa-git)).*
