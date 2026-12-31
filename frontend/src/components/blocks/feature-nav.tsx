@@ -1,4 +1,4 @@
-// Author: Shiva (github.com/shiva12140)
+// Author: Shiva (github.com/shivaaa-git)
 // SkillSync-AI - Orbital Navigation
 import React, { useState, useEffect, useRef } from 'react';
 import { 

@@ -41,10 +41,22 @@ if frontend_url:
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,
-    allow_credentials=True,
+    allow_credentials="*" not in ALLOWED_ORIGINS,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+def _validate_pdf_filename(resume: UploadFile) -> None:
+    if not resume.filename or not resume.filename.lower().endswith(".pdf"):
+        raise HTTPException(status_code=400, detail="Only PDF files are accepted.")
+
+
+async def _read_validated_resume_text(resume: UploadFile) -> str:
+    _validate_pdf_filename(resume)
+    pdf_bytes = await resume.read()
+    return extract_text_from_pdf(pdf_bytes)
+
 
 @app.get("/")
 def health_check():
@@ -55,12 +67,13 @@ async def analyze_resume(
     resume: UploadFile = File(...),
     job_description: str = Form(...),
 ):
-    if not resume.filename.lower().endswith(".pdf"):
-        raise HTTPException(status_code=400, detail="Only PDF files are accepted.")
+    _validate_pdf_filename(resume)
     pdf_bytes = await resume.read()
     try:
         result = await screen_resume(pdf_bytes, job_description)
         return result
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
@@ -73,14 +86,12 @@ async def premium_suite(
     ONE-STOP PREMIUM: Returns both tailored resume and cover letter.
     """
     try:
-        pdf_bytes = await resume.read()
-        resume_text = extract_text_from_pdf(pdf_bytes)
-        
-        # Single AI call for both documents
+        resume_text = await _read_validated_resume_text(resume)
         result = await get_premium_suite(resume_text, job_description)
         return result
+    except HTTPException:
+        raise
     except Exception as e:
-        print(f"DEBUG ERROR: {str(e)}")
         raise HTTPException(status_code=500, detail=str(e))
 
 @app.post("/api/tailor")
@@ -89,10 +100,11 @@ async def tailor_cv(
     job_description: str = Form(...),
 ):
     try:
-        pdf_bytes = await resume.read()
-        resume_text = extract_text_from_pdf(pdf_bytes)
+        resume_text = await _read_validated_resume_text(resume)
         tailored_markdown = await tailor_resume_with_groq(resume_text, job_description)
         return {"tailored_resume": tailored_markdown}
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
@@ -102,9 +114,10 @@ async def cover_letter(
     job_description: str = Form(...),
 ):
     try:
-        pdf_bytes = await resume.read()
-        resume_text = extract_text_from_pdf(pdf_bytes)
+        resume_text = await _read_validated_resume_text(resume)
         cl_markdown = await generate_cover_letter_with_groq(resume_text, job_description)
         return {"cover_letter": cl_markdown}
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))

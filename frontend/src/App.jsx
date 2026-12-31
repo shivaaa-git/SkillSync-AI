@@ -1,4 +1,4 @@
-// Author: Shiva (github.com/shiva12140)
+// Author: Shiva (github.com/shivaaa-git)
 // SkillSync-AI - Core UI
 import React, { useState, useRef } from 'react';
 import { marked } from 'marked';

@@ -1,4 +1,4 @@
-// Author: Shiva (github.com/shiva12140)
+// Author: Shiva (github.com/shivaaa-git)
 // SkillSync-AI - Radial Orbital Timeline component
 "use client";
 import { useState, useEffect, useRef } from "react";

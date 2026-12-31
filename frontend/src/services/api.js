@@ -1,4 +1,4 @@
-// Author: Shiva (github.com/shiva12140)
+// Author: Shiva (github.com/shivaaa-git)
 // SkillSync-AI - Backend Communication Service
 
 // Define the base URL for the backend.
@@ -7,12 +7,6 @@ export const API_URL = import.meta.env.VITE_API_URL || 'https://skillsync-ai-y0r
 
 const fetchAPI = async (endpoint, formData) => {
     try {
-        console.log("sending payload to backend...", endpoint);
-        // debug: check what's actually being sent
-        for (let [key, value] of formData.entries()) {
-            console.log(`- ${key}:`, value instanceof File ? `File(${value.name})` : value);
-        }
-
         const response = await fetch(`${API_URL}${endpoint}`, {
             method: 'POST',
             body: formData,
@@ -22,9 +16,7 @@ const fetchAPI = async (endpoint, formData) => {
             throw new Error(`Server responded with status: ${response.status}`);
         }
 
-        const data = await response.json();
-        console.log(`[API RESPONSE] from ${endpoint}:`, data);
-        return data;
+        return await response.json();
     } catch (error) {
         console.error(`[API ERROR] ${endpoint} failed:`, error);
         throw error;
