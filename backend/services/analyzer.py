@@ -3,28 +3,19 @@ from utils.parser import extract_text_from_pdf
 from utils.ai_helper import analyze_with_groq
 from schemas import ScreeningResult
 
-# Setup logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
+
 async def screen_resume(resume_bytes: bytes, job_description: str) -> ScreeningResult:
-    """
-    Complete pipeline: PDF parsing -> Groq Analysis -> Validation.
-    """
+    """Parse PDF bytes, request structured screening JSON, and validate with Pydantic."""
     if not resume_bytes:
         raise ValueError("Resume file is empty.")
 
-    # 1. Parse PDF
-    logger.info("Starting PDF parsing...")
+    logger.info("Extracting text from uploaded PDF...")
     resume_text = extract_text_from_pdf(resume_bytes)
 
-    # 2. Analyze with Groq (Llama-3.3-70B - now using Gemma-2-2b-it with retries)
-    logger.info("Starting Groq analysis...")
+    logger.info("Running NIM screening analysis...")
     ai_result = await analyze_with_groq(resume_text, job_description)
-    logger.info(f"AI RAW RESULT: {ai_result}")
 
-    # 3. Validate structure with Pydantic
-    logger.info("Validating result with Pydantic...")
-    validated_result = ScreeningResult(**ai_result)
-
-    return validated_result
+    return ScreeningResult(**ai_result)

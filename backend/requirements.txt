@@ -4,6 +4,5 @@ python-multipart
 PyPDF2
 pydantic
 python-dotenv
-groq
 gunicorn
 openai

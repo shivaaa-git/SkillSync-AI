@@ -6,13 +6,12 @@ import os
 from fastapi import FastAPI, File, UploadFile, Form, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
-from schemas import ScreeningResult, ErrorResponse
+from schemas import ScreeningResult
 from services.analyzer import screen_resume
 from utils.ai_helper import (
-    analyze_with_groq, 
     get_premium_suite,
-    tailor_resume_with_groq, 
-    generate_cover_letter_with_groq
+    tailor_resume_with_groq,
+    generate_cover_letter_with_groq,
 )
 from utils.parser import extract_text_from_pdf
 
@@ -20,11 +19,9 @@ load_dotenv()
 
 app = FastAPI(title="SkillSync-AI", version="1.0.0")
 
-# --- CORS ---
-# --- CORS ---
 ALLOWED_ORIGINS = [
-    "http://localhost:5173", 
-    "http://localhost:5174", 
+    "http://localhost:5173",
+    "http://localhost:5174",
     "http://localhost:3000",
     "https://skill-sync-ai-nine.vercel.app",
     "https://skillify.isroot.in",
@@ -75,16 +72,15 @@ async def analyze_resume(
     except HTTPException:
         raise
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail=str(e)) from e
+
 
 @app.post("/api/premium")
 async def premium_suite(
     resume: UploadFile = File(...),
     job_description: str = Form(...),
 ):
-    """
-    ONE-STOP PREMIUM: Returns both tailored resume and cover letter.
-    """
+    """Returns both tailored resume and cover letter."""
     try:
         resume_text = await _read_validated_resume_text(resume)
         result = await get_premium_suite(resume_text, job_description)
@@ -92,7 +88,8 @@ async def premium_suite(
     except HTTPException:
         raise
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail=str(e)) from e
+
 
 @app.post("/api/tailor")
 async def tailor_cv(
@@ -106,7 +103,8 @@ async def tailor_cv(
     except HTTPException:
         raise
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail=str(e)) from e
+
 
 @app.post("/api/cover-letter")
 async def cover_letter(
@@ -120,4 +118,4 @@ async def cover_letter(
     except HTTPException:
         raise
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail=str(e)) from e

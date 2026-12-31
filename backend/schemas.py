@@ -17,12 +17,11 @@ class ScoreBreakdown(BaseModel):
 
 
 class ScreeningResult(BaseModel):
-    """Structured output with breakdown for better trust."""
+    """Structured resume screening output."""
     score: int = Field(default=50, ge=0, le=100)
     breakdown: Optional[ScoreBreakdown] = None
     summary: str = ""
-    
-    # Newly Added Keys for Upskill and Outreach Features
+
     match_percentage: Optional[int] = None
     missing_skills: list[str] = []
     next_steps_advice: Optional[str] = None
@@ -36,12 +35,8 @@ class ScreeningResult(BaseModel):
     expected_questions: list[str] = []
     interview_rounds: list[str] = []
     areas_of_concern: list[str] = []
-    
+
     leetcode_links: list[dict] = []
     youtube_links: list[dict] = []
     github_repos: list[dict] = []
     related_jobs: list[dict] = []
-
-
-class ErrorResponse(BaseModel):
-    detail: str

@@ -1,10 +1,4 @@
-"""
-parser.py — Extracts text content from uploaded PDF resumes.
-
-Purpose: Convert binary PDF data into clean text for AI analysis.
-Used by: services/analyzer.py
-Common mistake: Not handling encrypted/malformed PDFs — always wrap in try/except.
-"""
+"""PDF text extraction for uploaded resumes."""
 
 import io
 from PyPDF2 import PdfReader
@@ -12,18 +6,7 @@ from fastapi import HTTPException
 
 
 def extract_text_from_pdf(pdf_bytes: bytes) -> str:
-    """
-    Read PDF bytes and return extracted text.
-
-    Args:
-        pdf_bytes: Raw bytes of the uploaded PDF file.
-
-    Returns:
-        Cleaned text content from all pages.
-
-    Raises:
-        HTTPException(400): If the PDF is unreadable or contains no text.
-    """
+    """Extract text from PDF bytes, rejecting unreadable or image-only files with HTTP 400."""
     try:
         reader = PdfReader(io.BytesIO(pdf_bytes))
         pages_text = []
@@ -44,9 +27,9 @@ def extract_text_from_pdf(pdf_bytes: bytes) -> str:
         return full_text
 
     except HTTPException:
-        raise  # re-raise our own errors
+        raise
     except Exception as e:
         raise HTTPException(
             status_code=400,
             detail=f"Failed to parse PDF: {str(e)}",
-        )
+        ) from e

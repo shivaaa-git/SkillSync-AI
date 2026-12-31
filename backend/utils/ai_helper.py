@@ -52,10 +52,10 @@ async def call_ai_with_retry(prompt, model="google/gemma-2-2b-it"):
         
         loop = asyncio.get_event_loop()
         res = await loop.run_in_executor(None, func)
-        
+
         raw_text = res.choices[0].message.content or ""
         return raw_text
-        
+
     except Exception as e:
         logger.error(f"NVIDIA API Error: {str(e)}")
         raise e
@@ -67,9 +67,6 @@ def safe_parse_gemma_json(raw_text: str):
     """
     try:
         cleaned = raw_text.strip() if raw_text else ""
-        
-        # Log for debugging
-        logger.info(f"DEBUG: Raw Gemma Response Header: {cleaned[:100]}...")
 
         # Step 1: Remove ALL markdown code fences
         cleaned = re.sub(r'```json\s*', '', cleaned, flags=re.IGNORECASE)
@@ -180,10 +177,10 @@ OUTPUT ONLY THE JSON OBJECT. START WITH {{ AND END WITH }}"""
             result = safe_parse_gemma_json(raw_text)
             
             if result["success"]:
-                logger.info(f"✅ Analysis succeeded on attempt {attempt}")
+                logger.info(f"Analysis succeeded on attempt {attempt}")
                 return result["data"]
-            
-            logger.warning(f"❌ Attempt {attempt} failed - cleaning failed or invalid JSON.")
+
+            logger.warning(f"Attempt {attempt} failed: malformed or empty JSON.")
         except Exception as e:
             logger.error(f"Attempt {attempt} error: {str(e)}")
             
