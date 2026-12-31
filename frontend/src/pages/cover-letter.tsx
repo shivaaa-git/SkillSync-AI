@@ -15,11 +15,11 @@ const CoverLetterPage: React.FC = () => {
     recipientTitle: "Principal Engineer",
     company: "TechCorp Solutions",
     companyAddress: "San Francisco, CA",
-    body: `I am writing to express my strong interest in the Senior Full-Stack Developer position at TechCorp Solutions. With over 6 years of experience in the tech industry and a deep focus on building scalable web applications, I am confident that my skills and passion for high-performance software will make me a valuable addition to your team.
+    body: `I am writing to apply for the Full-Stack Developer role at TechCorp Solutions. Over the past few years I have built React and FastAPI web applications, focusing on clean API design, PDF text extraction workflows, and reliable automated checks.
 
-At my previous company, TechCorp Solutions, I led a major architectural overhaul that improved operational efficiency by 30%. I have a proven track record of delivering secure, high-quality code across distributed systems. I am particularly excited about your current focus on AI-driven analytics, an area where my background in data modeling and performance optimization can provide immediate value.
+At TechCorp Solutions, my recent project work improved operator turnaround by 30% by automating document parsing and structured report generation. I enjoy working across frontend TypeScript interfaces and backend Python services, and I am interested in applying that background to your analytics engineering team.
 
-I look forward to discussing how my experience with React, Next.js, and TypeScript can help TechCorp Solutions achieve its growth goals and maintain its position as a market leader in innovative solutions.`,
+Thank you for your time and consideration. I would welcome the chance to discuss how my React and TypeScript work aligns with your current roadmap.`,
     closing: "Sincerely,"
   });
 

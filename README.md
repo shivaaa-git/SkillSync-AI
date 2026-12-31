@@ -1,57 +1,43 @@
 # SkillSync-AI
 
-Resume screening, JD keyword matching, CV tailoring, and cover letter web app built with FastAPI and React 19 (Vite).
+Resume analyzer, job-description gap checker, and tailored CV/cover-letter exporter using a React 19 frontend and a FastAPI backend backed by NVIDIA NIM (`google/gemma-2-2b-it`).
 
-## Features
+## Endpoints & Workflow
 
-- **ATS Resume Screening (`POST /api/analyze`):** Match breakdown across technical skills, experience, education, and domain alignment.
-- **Resume Tailoring (`POST /api/tailor`):** Rewrites bullet points and summary sections to align with target job descriptions.
-- **Cover Letter Generator (`POST /api/cover-letter`):** Generates role-specific cover letters from a CV and job description.
-- **Combined Workflow (`POST /api/premium`):** Generates both tailored resume and cover letter in one pass.
-- **Export Support:** Exports tailored resumes and cover letters to PDF or DOCX.
+The backend (`backend/main.py`) extracts text from uploaded PDFs via `PyPDF2`, truncates inputs to stay within the small context budget of `gemma-2-2b-it`, and retries up to 3 times with fence/preamble stripping (`backend/utils/ai_helper.py`):
 
-## Tech Stack
+- `POST /api/analyze` — validates against `ScreeningResult` (`backend/schemas.py`) for score, breakdown, skills gaps, and preparation notes. If the model returns malformed JSON three times, returns a structured default fallback object (`score: 65`) with a retry notice.
+- `POST /api/tailor` — returns a tailored Markdown resume.
+- `POST /api/cover-letter` — returns a tailored cover letter.
+- `POST /api/premium` — generates both tailored resume and cover letter in one pass.
 
-| Layer | Technology |
-| :--- | :--- |
-| **Frontend** | React 19, Vite, Tailwind CSS, Framer Motion, Three.js |
-| **Backend** | FastAPI, Pydantic, Uvicorn, Gunicorn, PyPDF2 |
-| **Inference** | NVIDIA NIM API (`google/gemma-2-2b-it` via OpenAI SDK) |
-| **Deployment** | Vercel (`frontend`) + Render (`backend/render.yaml`) |
+The frontend (`frontend/`) supports editing the generated Markdown side by side and exporting to PDF or DOCX (`frontend/src/utils/pdfExport.ts`).
 
-## Local Setup
+## Running Locally
 
-### 1. Clone the Repository
 ```bash
 git clone https://github.com/shivaaa-git/SkillSync-AI.git
 cd SkillSync-AI
-```
 
-### 2. Backend Setup
-```bash
+# Backend (Python 3.10+)
 cd backend
-python3 -m venv venv
-source venv/bin/activate
+python3 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env
-# Add NVIDIA_API_KEY in .env
+cp .env.example .env   # set NVIDIA_API_KEY
 uvicorn main:app --reload --port 8000
 ```
 
-### 3. Frontend Setup
+In a second terminal:
+
 ```bash
-cd frontend
+cd SkillSync-AI/frontend
 npm install
+# optional: set VITE_API_URL=http://localhost:8000 in .env
 npm run dev
 ```
 
-*(Optional: set `VITE_API_URL=http://localhost:8000` in `frontend/.env` for local backend testing, or use `./host_locally.sh`.)*
+Or run `./host_locally.sh` to start both dev servers together. Built with [Adi](https://github.com/Adiiii-i). Deployment manifests are in [`backend/render.yaml`](backend/render.yaml) and [`frontend/vercel.json`](frontend/vercel.json).
 
 ## License
 
 MIT License. See [LICENSE](LICENSE).
-
-## Contributors
-
-- [Shiva Kumar](https://github.com/shivaaa-git)
-- [Adi](https://github.com/Adiiii-i)

@@ -10,7 +10,7 @@ const ResumePage: React.FC = () => {
 New York, NY | (555) 123-4567 | john@email.com
 
 ## PROFESSIONAL SUMMARY
-Experienced Software Engineer with a focus on building scalable web applications and ATS-optimized hiring tools. Proven track record of improving user engagement and performance across diverse tech stacks.
+Full-stack developer focused on React, TypeScript, and FastAPI backend services, with experience building ATS document pipelines and Postgres-backed web tools.
 
 ## PROFESSIONAL EXPERIENCE
 ### Senior Full-Stack Developer
